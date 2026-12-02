@@ -134,6 +134,18 @@ Abra o navegador e acesse:
 http://127.0.0.1:8000/
 ```
 
+---
+
+## 📚 Documentação
+
+A pasta [`docs/`](docs/README.md) concentra a documentação completa do projeto:
+
+- **[Manual Técnico](docs/manual-tecnico.md):** arquitetura de apps, modelo de dados, papéis/permissões, regras de negócio, mapa de rotas, variáveis de ambiente, instalação limpa e deploy com Docker Compose.
+- **[Manual do Usuário (HTML / GitHub Pages)](docs/index.html):** versão interativa pronta para publicação via GitHub Pages (`/docs`) e impressão em PDF.
+- **[Manual do Usuário (Markdown)](docs/manual-usuario.md):** guia passo a passo para alunos, servidores e equipe da coordenação.
+- **[Roteiro de Testes de Usabilidade](docs/roteiro-testes-usabilidade.md):** protocolo completo (Anexos A a E) adaptado para sessões com participantes dos 3 níveis.
+
+
 
 ---
 

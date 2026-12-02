@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual do Usuário — BE-Desk · IFRN Bloco E</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --surface: #ffffff;
+      --surface-alt: #eef3f7;
+      --border: #dce4ec;
+      --text: #102033;
+      --muted: #526378;
+      --accent: #047857;
+      --accent-soft: #e6f6f0;
+      --accent-text: #065f46;
+      --warn-bg: #fff8e6;
+      --warn-border: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(16, 32, 51, 0.06);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #071014;
+      --surface: #0f1720;
+      --surface-alt: #16222e;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #e2eaf2;
+      --muted: #9fb0cf;
+      --accent: #c8ff1f;
+      --accent-soft: rgba(200, 255, 31, 0.12);
+      --accent-text: #d7ff5c;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: #f59e0b;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+    html[data-theme="dark"] .brand-mark { color: #071014; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.15; }
+    .brand-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .btn-primary { color: #071014; }
+
+    /* Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .sidebar-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 0.75rem;
+    }
+    .toc {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .toc a {
+      display: block;
+      padding: 0.42rem 0.65rem;
+      border-radius: 8px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .toc a:hover, .toc a.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+
+    /* Main content */
+    .content { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .kicker {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p { margin: 0; color: var(--muted); max-width: 66ch; }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 88px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .badge-staff {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    ol.steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 0.75rem 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    ol.steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 0.95rem;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+    html[data-theme="dark"] ol.steps li::before { color: #071014; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin: 0.9rem 0;
+    }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem;
+    }
+    .mini-card strong { display: block; margin-bottom: 0.25rem; font-size: 0.95rem; }
+    .mini-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    .callout {
+      margin: 1rem 0 0;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-size: 0.92rem;
+    }
+    .callout-warn {
+      background: var(--warn-bg);
+      border-left-color: var(--warn-border);
+    }
+
+    kbd, .ui-label {
+      display: inline-block;
+      padding: 0.08rem 0.45rem;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.86em;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      margin-bottom: 0.65rem;
+    }
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    details p {
+      margin: 0.6rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem 0 0.5rem;
+    }
+
+    @media (max-width: 880px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+
+    @media print {
+      .topbar, .sidebar { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .layout { display: block; padding: 0; max-width: 100%; }
+      .section-card, .hero { box-shadow: none; border: 1px solid #cccccc; break-inside: avoid; margin-bottom: 1rem; }
+      details { open: true; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#topo">
+        <div class="brand-mark">BE</div>
+        <div>
+          <div class="brand-title">BE-Desk · Manual do Usuário</div>
+          <div class="brand-sub">IFRN · Campus São Paulo do Potengi · Bloco E</div>
+        </div>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn" id="themeBtn" aria-label="Alternar tema claro e escuro">Modo escuro</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="topo">
+    <aside class="sidebar" aria-label="Navegação do manual">
+      <p class="sidebar-label">Neste manual</p>
+      <ul class="toc">
+        <li><a href="#acesso">1. Acesso com SUAP</a></li>
+        <li><a href="#menu">2. Conhecendo o menu</a></li>
+        <li><a href="#horarios">3. Consultar espaços e grade</a></li>
+        <li><a href="#reservar">4. Solicitar uma reserva</a></li>
+        <li><a href="#minhas-reservas">5. Acompanhar e cancelar</a></li>
+        <li><a href="#eventos">6. Eventos e inscrições</a></li>
+        <li><a href="#avaliacoes">7. Avaliar um espaço</a></li>
+        <li><a href="#notificacoes">8. Notificações, Blog e Perfil</a></li>
+        <li><a href="#coordenacao">9. Área da Coordenação</a></li>
+        <li><a href="#faq">10. Dúvidas frequentes</a></li>
+      </ul>
+    </aside>
+
+    <main class="content">
+      <section class="hero">
+        <span class="kicker">Guia prático · InfoWeb 4V</span>
+        <h1>Como usar o BE-Desk</h1>
+        <p>
+          O <strong>BE-Desk</strong> organiza a reserva das salas, quadras e ginásio e a agenda de eventos
+          do <strong>Bloco E do IFRN Campus São Paulo do Potengi</strong>. Use este manual para consultar
+          horários, enviar pedidos de reserva, participar de eventos e avaliar os espaços após o uso.
+        </p>
+      </section>
+
+      <section class="section-card" id="acesso">
+        <div class="section-header">
+          <h2>1. Quem pode usar e como entrar</h2>
+          <span class="badge">Todos os usuários</span>
+        </div>
+        <p>
+          O sistema é aberto a <strong>alunos, bolsistas e servidores</strong> com conta ativa no SUAP.
+          Não é preciso criar cadastro nem senha separada.
+        </p>
+        <ol class="steps">
+          <li><span>Na barra superior da página inicial, clique em <span class="ui-label">Entrar</span>.</span></li>
+          <li><span>Na página de acesso, clique em <span class="ui-label">Entrar com o SUAP</span>.</span></li>
+          <li><span>Faça login com sua matrícula e senha do SUAP e autorize o acesso.</span></li>
+          <li><span>Você voltará automaticamente ao BE-Desk com seu nome, matrícula e vínculo sincronizados.</span></li>
+        </ol>
+        <div class="callout">
+          <strong>Dica visual:</strong> no topo da tela existe um botão com ícone de sol/lua para alternar
+          entre o modo claro e o modo escuro a qualquer momento.
+        </div>
+      </section>
+
+      <section class="section-card" id="menu">
+        <div class="section-header">
+          <h2>2. Conhecendo o menu do sistema</h2>
+          <span class="badge">Navegação</span>
+        </div>
+        <p>No topo da tela (ou no botão de menu <span class="ui-label">☰</span> no celular) você encontra:</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Início</strong>
+            <p>Resumo do sistema, passo a passo para reservar e perguntas frequentes.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Locais</strong>
+            <p>Lista de espaços do Bloco E com capacidade, nota média e acesso à grade semanal.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Reservas</strong>
+            <p>Acompanhamento de pedidos pendentes, reservas aprovadas, cancelamento e histórico.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Eventos</strong>
+            <p>Agenda de atividades esportivas, acadêmicas e institucionais com inscrição.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Blog</strong>
+            <p>Comunicados, avisos de manutenção e notícias publicadas pela coordenação.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Sino e Menu do Perfil</strong>
+            <p>Avisos do sistema e atalhos para <em>Meu Perfil</em>, <em>Minhas Avaliações</em> e <em>Sair</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="horarios">
+        <div class="section-header">
+          <h2>3. Consultar espaços e grade de horários</h2>
+          <span class="badge">Aluno / Servidor</span>
+        </div>
+        <ol class="steps">
+          <li><span>Clique em <span class="ui-label">Locais</span> no menu superior (ou <span class="ui-label">Ver espaços e horários</span> na página inicial).</span></li>
+          <li><span>Escolha o espaço desejado e clique em <span class="ui-label">Ver horários disponíveis</span>.</span></li>
+          <li><span>Consulte a grade de segunda a sexta-feira (07:00 às 18:00), separada em <strong>Manhã</strong> e <strong>Tarde</strong>.</span></li>
+          <li><span>Use os controles <span class="ui-label">Anterior</span>, <span class="ui-label">Hoje</span>, <span class="ui-label">Próxima</span> ou o seletor de data para navegar entre semanas.</span></li>
+        </ol>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Botão + (Livre)</strong>
+            <p>Faixa disponível para enviar uma nova solicitação de reserva.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Aprovado</strong>
+            <p>Horário já ocupado por uma reserva confirmada ou por um evento programado.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Horário fixo</strong>
+            <p>Aula, treino ou atividade recorrente que se repete toda semana.</p>
+          </div>
+        </div>
+        <div class="callout callout-warn">
+          <strong>Importante:</strong> pedidos ainda <strong>pendentes</strong> não bloqueiam a grade. Mais de uma pessoa
+          pode solicitar o mesmo horário; quando a coordenação aprova um pedido, os concorrentes são avisados automaticamente.
+        </div>
+      </section>
+
+      <section class="section-card" id="reservar">
+        <div class="section-header">
+          <h2>4. Solicitar uma reserva</h2>
+          <span class="badge">Aluno / Servidor</span>
+        </div>
+        <ol class="steps">
+          <li><span>Em <span class="ui-label">Locais</span>, abra a grade do espaço desejado e navegue até a semana correta.</span></li>
+          <li><span>Clique no botão <span class="ui-label">+</span> correspondente ao dia e à faixa de horário livre.</span></li>
+          <li><span>Confira no resumo do topo se a <strong>Sala</strong>, a <strong>Data</strong> e o <strong>Horário</strong> estão corretos.</span></li>
+          <li><span>Preencha o <strong>Título da Reserva</strong> e o <strong>Motivo da Reserva</strong> explicando a finalidade de uso.</span></li>
+          <li><span>Clique em <span class="ui-label">Confirmar Reserva</span>. Seu pedido ficará como <strong>Pendente</strong> até a análise da coordenação.</span></li>
+        </ol>
+      </section>
+
+      <section class="section-card" id="minhas-reservas">
+        <div class="section-header">
+          <h2>5. Acompanhar ou cancelar suas reservas</h2>
+          <span class="badge">Aluno / Servidor</span>
+        </div>
+        <ol class="steps">
+          <li><span>Clique em <span class="ui-label">Reservas</span> no menu superior para abrir <strong>Minhas Reservas</strong>.</span></li>
+          <li><span>Na seção <strong>Próximas reservas</strong>, confira o status de cada pedido (<span class="ui-label">Pendente</span> ou <span class="ui-label">Aprovada</span>).</span></li>
+          <li><span>Se não for mais utilizar o espaço, clique no botão <span class="ui-label">Cancelar</span> na linha da reserva.</span></li>
+          <li><span>Na janela de confirmação, clique em <span class="ui-label">Cancelar reserva</span>. O registro passa para o <strong>Histórico</strong> como <em>Cancelada</em>.</span></li>
+        </ol>
+      </section>
+
+      <section class="section-card" id="eventos">
+        <div class="section-header">
+          <h2>6. Consultar eventos e garantir sua inscrição</h2>
+          <span class="badge">Aluno / Servidor</span>
+        </div>
+        <h3>Como encontrar um evento</h3>
+        <ol class="steps">
+          <li><span>Clique em <span class="ui-label">Eventos</span> no menu superior (ou <span class="ui-label">Agenda de eventos</span> na tela inicial).</span></li>
+          <li><span>Opcionalmente, digite o nome, descrição ou espaço na barra de busca e clique em <span class="ui-label">Buscar</span>.</span></li>
+          <li><span>Clique no cartão do evento para ver a descrição completa e o quadro <strong>Quando e onde</strong> (local, datas, horário e inscritos).</span></li>
+        </ol>
+        <h3>Como se inscrever ou cancelar inscrição</h3>
+        <ol class="steps">
+          <li><span>Na tela de detalhes do evento, localize o painel <strong>Inscrição</strong> e clique em <span class="ui-label">Quero participar</span>.</span></li>
+          <li><span>A confirmação <em>“Você está inscrito”</em> aparece imediatamente, e o evento recebe o selo <strong>Inscrito</strong> na listagem.</span></li>
+          <li><span>Caso desista, abra o evento novamente, clique em <span class="ui-label">Cancelar inscrição</span> e confirme no modal.</span></li>
+        </ol>
+      </section>
+
+      <section class="section-card" id="avaliacoes">
+        <div class="section-header">
+          <h2>7. Avaliar um espaço após o uso</h2>
+          <span class="badge">Aluno / Servidor</span>
+        </div>
+        <p>
+          Depois que o horário de uma reserva aprovada passa, você pode dar uma nota ao espaço para ajudar
+          a coordenação a acompanhar limpeza e manutenção.
+        </p>
+        <ol class="steps">
+          <li><span>Acesse a avaliação por um dos dois caminhos: clique no <strong>seu nome</strong> no canto superior direito → <span class="ui-label">Minhas Avaliações</span>, <strong>ou</strong> abra <span class="ui-label">Reservas</span> e role até o <strong>Histórico</strong>.</span></li>
+          <li><span>Clique no botão <span class="ui-label">Avaliar</span> ao lado da reserva concluída.</span></li>
+          <li><span>Escolha de 1 a 5 estrelas para a <strong>Nota geral</strong> e para os quatro critérios: <strong>Limpeza</strong>, <strong>Estrutura</strong>, <strong>Organização</strong> e <strong>Conservação</strong>.</span></li>
+          <li><span>Se desejar, escreva um <strong>Comentário</strong> relatando elogios ou problemas encontrados.</span></li>
+          <li><span>Clique em <span class="ui-label">Enviar avaliação</span>. Ela ficará salva em <em>Avaliações que você fez</em>.</span></li>
+        </ol>
+      </section>
+
+      <section class="section-card" id="notificacoes">
+        <div class="section-header">
+          <h2>8. Notificações, Blog e Perfil</h2>
+          <span class="badge">Todos os usuários</span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Sino de Notificações</strong>
+            <p>Mostra decisões sobre suas reservas, atualizações de eventos e lembretes para avaliar espaços usados. Use <em>Ver todas</em> para o histórico completo ou <em>Limpar todas</em> para marcar como lidas.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Blog do Bloco E</strong>
+            <p>Reúne comunicados oficiais, avisos de manutenção e novidades sobre as atividades do bloco.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Meu Perfil</strong>
+            <p>Exibe nome, matrícula, curso, campus, e-mails e seu papel no BE-Desk sincronizados a partir do SUAP.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="coordenacao">
+        <div class="section-header">
+          <h2>9. Área da Coordenação</h2>
+          <span class="badge badge-staff">Bolsistas e Professores</span>
+        </div>
+        <p>
+          Usuários com papel de <strong>Aluno bolsista</strong> ou <strong>Professor</strong> têm acesso aos itens
+          <span class="ui-label">Solicitações</span>, <span class="ui-label">Dashboard</span> e <span class="ui-label">Admin</span> no menu superior:
+        </p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <strong>Fila de Aprovações</strong>
+            <p>Em <em>Solicitações</em>, aprove ou rejeite pedidos pendentes. Ao aprovar um horário disputado, os pedidos concorrentes são recusados e notificados automaticamente.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Salas e Horários Fixos</strong>
+            <p>Em <em>Admin</em>, cadastre ou edite salas com capacidade e foto. Em <em>Horários fixos</em> (<code>/horarios-fixos/</code>), configure treinos e aulas recorrentes na grade.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Gestão de Eventos</strong>
+            <p>Em <em>Eventos</em> → <em>Criar evento</em>, cadastre atividades que reservam automaticamente a grade, acompanhe a lista de <em>Participantes</em> e edite ou cancele quando necessário.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Indicadores e Exportação CSV</strong>
+            <p>No menu do perfil → <em>Indicadores de Avaliação</em>, consulte o ranking de melhor e pior espaço, leia comentários e baixe os relatórios em CSV.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Gestão do Blog</strong>
+            <p>Em <em>Admin</em> → <em>Gerenciar Blog</em> ou <em>Criar Postagem</em>, publique e atualize comunicados para a comunidade do campus.</p>
+          </div>
+          <div class="mini-card">
+            <strong>Papéis e Permissões (só Professores)</strong>
+            <p>No menu do perfil → <em>Permissões</em>, busque usuários por nome ou matrícula e altere o papel entre <em>Aluno</em>, <em>Aluno bolsista</em> e <em>Professor</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" id="faq">
+        <div class="section-header">
+          <h2>10. Dúvidas frequentes</h2>
+          <span class="badge">FAQ</span>
+        </div>
+        <details open>
+          <summary>Preciso criar uma conta separada para usar o BE-Desk?</summary>
+          <p>Não. O acesso usa exclusivamente o login oficial do SUAP, mantendo seus dados institucionais sincronizados.</p>
+        </details>
+        <details>
+          <summary>Por que não consigo clicar em um horário na grade?</summary>
+          <p>Apenas horários livres exibem o botão <strong>+</strong>. Faixas marcadas como <em>Aprovado</em> ou <em>Horário fixo</em> já estão ocupadas.</p>
+        </details>
+        <details>
+          <summary>Quando posso avaliar um espaço que reservei?</summary>
+          <p>Assim que o dia e o horário de uma reserva aprovada passam, ela aparece automaticamente em <em>Minhas Avaliações</em> e no <em>Histórico</em> de <em>Minhas Reservas</em>. Cada uso pode ser avaliado uma única vez.</p>
+        </details>
+        <details>
+          <summary>Minha reserva continua pendente. O que fazer?</summary>
+          <p>Acompanhe o sino de notificações e a tela <em>Reservas</em>. Se a data estiver próxima e ainda não houver resposta, procure a coordenação do Bloco E.</p>
+        </details>
+      </section>
+
+      <footer class="footer">
+        BE-Desk · IFRN Campus São Paulo do Potengi · Bloco E · Turma InfoWeb 4V
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeBtn');
+      const saved = localStorage.getItem('bedesk-manual-theme');
+      if (saved === 'dark') {
+        html.setAttribute('data-theme', 'dark');
+        btn.textContent = 'Modo claro';
+      }
+      btn.addEventListener('click', function () {
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        btn.textContent = isDark ? 'Modo escuro' : 'Modo claro';
+        localStorage.setItem('bedesk-manual-theme', isDark ? 'light' : 'dark');
+      });
+
+      const links = document.querySelectorAll('.toc a');
+      const sections = Array.from(links).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id));
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px' });
+      sections.forEach(s => observer.observe(s));
+    })();
+  </script>
+</body>
+</html>
