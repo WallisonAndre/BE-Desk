@@ -1,10 +1,11 @@
 from django.urls import path
 
 from core.views.dashboard import aprovacoes, gerenciar_reservas, mudar_status_reserva
-from core.views.public import inicio, reserva_sucesso
+from core.views.public import inicio, manual_usuario, reserva_sucesso
 
 urlpatterns = [
     path("", inicio, name="inicio"),
+    path("manual/", manual_usuario, name="manual_usuario"),
     path("sucesso/", reserva_sucesso, name="reserva_sucesso"),
     path("gerenciar/", gerenciar_reservas, name="listar_pendentes"),
     path("gerenciar/aprovacoes/", aprovacoes, name="aprovacoes"),
