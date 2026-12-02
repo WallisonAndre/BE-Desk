@@ -60,3 +60,18 @@ class CssArquiteturaTests(TestCase):
         self.assertIn('--brand-ifrn-red:', tema)
         self.assertIn('[data-theme="light"]', tema)
 
+
+class ManualUsuarioTests(TestCase):
+    def test_manual_do_usuario_fica_publicado_em_manual(self):
+        resposta = self.client.get(reverse('manual_usuario'))
+        self.assertEqual(resposta.status_code, 200)
+        conteudo = resposta.content.decode('utf-8')
+        self.assertIn('Manual do Usuário', conteudo)
+        self.assertIn('Como usar o BE-Desk', conteudo)
+
+    def test_rodape_da_home_linka_para_o_manual_do_usuario(self):
+        resposta = self.client.get(reverse('inicio'))
+        self.assertEqual(resposta.status_code, 200)
+        self.assertIn(reverse('manual_usuario'), resposta.content.decode('utf-8'))
+
+
