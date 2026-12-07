@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit de Impressão — Testes de Usabilidade · BE-Desk</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --border: #9ca3af;
+      --light: #f3f4f6;
+      --accent: #047857;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: #e5e7eb;
+      line-height: 1.45;
+      font-size: 13.5px;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 1rem;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .toolbar p { margin: 0; font-size: 13px; color: var(--muted); }
+    .btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 1.25rem;
+      background: #ffffff;
+      padding: 16mm 15mm;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-of-type { page-break-after: auto; break-after: auto; }
+
+    .doc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+    .doc-head h1 { margin: 0; font-size: 18px; color: var(--accent); }
+    .doc-head span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    h2 { font-size: 15px; margin: 14px 0 8px; }
+    p { margin: 0 0 8px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--light); font-weight: 700; }
+    .center { text-align: center; }
+
+    .box {
+      border: 1px solid var(--border);
+      background: var(--light);
+      border-radius: 6px;
+      padding: 9px 11px;
+      margin: 10px 0;
+      font-size: 12.5px;
+    }
+    .line-field {
+      border-bottom: 1px solid var(--ink);
+      display: inline-block;
+      min-width: 180px;
+    }
+    .sig-row {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .sig-box {
+      border-top: 1px solid var(--ink);
+      padding-top: 5px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Cut-out task cards */
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10mm;
+      margin-top: 6px;
+    }
+    .task-card {
+      border: 1.5px dashed #374151;
+      border-radius: 8px;
+      padding: 12px 15px;
+      position: relative;
+      break-inside: avoid;
+    }
+    .task-card .cut-tag {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: #ffffff;
+      padding: 0 6px;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .task-card .task-title {
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .task-card .task-prompt {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 0;
+    }
+    .obs-row td { height: 22mm; }
+    .small-row td { height: 11mm; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none !important; }
+      .page { width: auto; min-height: auto; margin: 0; padding: 12mm; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p><strong>BE-Desk · Kit de Impressão (Anexos A a E)</strong> — Imprima 1 conjunto (páginas 1 a 5) por participante e 1 página 6 para a equipe.</p>
+    <button class="btn" onclick="window.print()">Imprimir / Salvar em PDF</button>
+  </div>
+
+  <!-- PÁGINA 1: ANEXO A -->
+  <section class="page">
+    <div class="doc-head">
+      <h1>Anexo A — Termo de Consentimento</h1>
+      <span>BE-Desk · IFRN SPP · InfoWeb 4V</span>
+    </div>
+
+    <p style="margin-top:16px; font-size:14px;">
+      Eu, <span class="line-field" style="min-width:320px;">&nbsp;</span>, concordo em participar do teste de usabilidade do sistema
+      <strong>BE-Desk</strong>, desenvolvido por estudantes do curso Técnico em Informática para Internet do
+      <strong>IFRN Campus São Paulo do Potengi</strong>.
+    </p>
+
+    <p style="margin-top:14px;">Fui informado(a) de que:</p>
+    <ul>
+      <li>minha participação é voluntária e posso desistir a qualquer momento, sem nenhum prejuízo;</li>
+      <li>o objetivo é avaliar o sistema, e não o meu desempenho;</li>
+      <li>minhas respostas serão usadas apenas para fins didáticos e meu nome não será divulgado;</li>
+      <li>não serão feitas gravações de imagem ou voz.</li>
+    </ul>
+
+    <div class="box">
+      <strong>Participante menor de 18 anos:</strong> o termo também deve ser assinado pelo(a) responsável.
+    </div>
+
+    <div class="sig-row">
+      <div class="sig-box">Assinatura do(a) participante</div>
+      <div class="sig-box">Assinatura do(a) responsável (se menor de idade)</div>
+    </div>
+
+    <p style="margin-top:28px;">Data: ______ / ______ / __________</p>
+  </section>
+
+  <!-- PÁGINA 2: ANEXO B -->
+  <section class="page">
+    <div class="doc-head">
+      <h1>Anexo B — Questionário de Perfil</h1>
+      <span>BE-Desk · IFRN SPP · InfoWeb 4V</span>
+    </div>
+
+    <p><strong>Código do participante (P1, P2…):</strong> <span class="line-field">&nbsp;</span> &nbsp;&nbsp; <strong>Idade:</strong> <span class="line-field" style="min-width:90px;">&nbsp;</span></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:58%;">Pergunta</th>
+          <th class="center">Nunca / quase nunca</th>
+          <th class="center">Às vezes</th>
+          <th class="center">Todo dia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Com que frequência você usa computador ou notebook?</td>
+          <td class="center">☐</td>
+          <td class="center">☐</td>
+          <td class="center">☐</td>
+        </tr>
+        <tr>
+          <td>Com que frequência você faz cadastros ou preenche formulários em sites?</td>
+          <td class="center">☐</td>
+          <td class="center">☐</td>
+          <td class="center">☐</td>
+        </tr>
+        <tr>
+          <td>Com que frequência você usa sistemas como SUAP, bancos ou lojas on-line?</td>
+          <td class="center">☐</td>
+          <td class="center">☐</td>
+          <td class="center">☐</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><strong>Você já estudou ou trabalhou com tecnologia?</strong> &nbsp;&nbsp;&nbsp; ☐ Sim &nbsp;&nbsp;&nbsp; ☐ Não</p>
+
+    <div class="box" style="margin-top:20px;">
+      <strong>Para a equipe classificar o nível:</strong><br>
+      Some <strong>0 ponto</strong> para “nunca”, <strong>1</strong> para “às vezes” e <strong>2</strong> para “todo dia”, e mais <strong>1 ponto</strong> se já estudou ou trabalhou com tecnologia.<br>
+      <strong>0 a 2 pontos</strong> = Nível 1 (Iniciante) · <strong>3 a 5 pontos</strong> = Nível 2 (Intermediário) · <strong>6 ou 7 pontos</strong> = Nível 3 (Avançado)
+    </div>
+
+    <p style="margin-top:16px;">
+      <strong>Pontos:</strong> <span class="line-field" style="min-width:70px;">&nbsp;</span>
+      &nbsp;&nbsp;&nbsp;&nbsp;
+      <strong>Nível do participante:</strong> &nbsp;&nbsp; ☐ 1 (Iniciante) &nbsp;&nbsp; ☐ 2 (Intermediário) &nbsp;&nbsp; ☐ 3 (Avançado)
+    </p>
+  </section>
+
+  <!-- PÁGINA 3: ANEXO C (CARTÕES RECORTÁVEIS PARA O PARTICIPANTE) -->
+  <section class="page">
+    <div class="doc-head">
+      <h1>Anexo C — Cartões de Tarefa (Cópia do Participante)</h1>
+      <span>Recorte e entregue um cartão por vez</span>
+    </div>
+
+    <div class="cards-grid">
+      <div class="task-card">
+        <span class="cut-tag">✂ recortar</span>
+        <div class="task-title">Tarefa 1</div>
+        <p class="task-prompt">“Você ficou sabendo que vai acontecer um <strong>Torneio de Futsal</strong> no Bloco E e quer se programar. Descubra em qual dia, horário e espaço ele vai acontecer.”</p>
+      </div>
+
+      <div class="task-card">
+        <span class="cut-tag">✂ recortar</span>
+        <div class="task-title">Tarefa 2</div>
+        <p class="task-prompt">“Você decidiu ir ao <strong>Torneio de Futsal</strong>. Garanta a sua vaga nessa atividade.”</p>
+      </div>
+
+      <div class="task-card">
+        <span class="cut-tag">✂ recortar</span>
+        <div class="task-title">Tarefa 3</div>
+        <p class="task-prompt">“Você e sua turma querem fazer um treino de vôlei no <strong>Ginásio</strong> na semana que vem. Veja quando o espaço está livre e peça um horário disponível.”</p>
+      </div>
+
+      <div class="task-card">
+        <span class="cut-tag">✂ recortar</span>
+        <div class="task-title">Tarefa 4</div>
+        <p class="task-prompt">“O treino de vôlei que você acabou de pedir foi adiado e vocês não vão mais usar o <strong>Ginásio</strong>. Desista desse pedido para liberar o horário.”</p>
+      </div>
+
+      <div class="task-card">
+        <span class="cut-tag">✂ recortar</span>
+        <div class="task-title">Tarefa 5</div>
+        <p class="task-prompt">“Na semana passada você usou a <strong>Sala de Jogos</strong> e percebeu que o ambiente estava organizado, mas precisava de pequenos reparos. Deixe sua opinião e dê uma nota sobre como encontrou o espaço para avisar a coordenação.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÁGINA 4: CÓPIA DA EQUIPE (CRITÉRIOS DE SUCESSO + CHECKLIST) -->
+  <section class="page">
+    <div class="doc-head">
+      <h1>Guia do Facilitador — Critérios de Sucesso (Só Equipe)</h1>
+      <span>Não entregar ao participante</span>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:10%;">Tarefa</th>
+          <th>Critério de sucesso esperado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>T1</strong></td>
+          <td>A pessoa encontra o evento “Torneio de Futsal” (na listagem ou na tela de detalhes) e informa corretamente a data, o horário e o espaço exibidos.</td>
+        </tr>
+        <tr>
+          <td><strong>T2</strong></td>
+          <td>A pessoa confirma a inscrição e a página do evento exibe “Você está inscrito” (ou o selo “Inscrito” aparece no cartão do evento).</td>
+        </tr>
+        <tr>
+          <td><strong>T3</strong></td>
+          <td>A pessoa abre a grade do Ginásio, avança para a semana seguinte, seleciona um horário livre (+), preenche título e motivo e envia; o pedido aparece em “Minhas Reservas” como “Pendente”.</td>
+        </tr>
+        <tr>
+          <td><strong>T4</strong></td>
+          <td>A pessoa acessa “Minhas Reservas”, aciona o cancelamento da reserva do Ginásio, confirma no modal e o agendamento sai de “Próximas reservas” (indo para o “Histórico” como “Cancelada”).</td>
+        </tr>
+        <tr>
+          <td><strong>T5</strong></td>
+          <td>A pessoa encontra o uso concluído da Sala de Jogos (via perfil → “Minhas Avaliações” ou histórico de “Minhas Reservas”), preenche nota geral + 4 critérios + comentário e envia; o registro aparece em “Avaliações que você fez”.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Lembretes durante a sessão</h2>
+    <ul>
+      <li><strong>Regra de ouro:</strong> não ajude, não aponte para a tela, não diga “está quase”.</li>
+      <li>Se ficar em silêncio: <em>“O que você está pensando agora?”</em></li>
+      <li>Se pedir ajuda: <em>“O que você faria se estivesse sozinho(a)?”</em></li>
+      <li>Travou por mais de <strong>2 minutos</strong>: marque “não concluiu” e siga para a próxima tarefa.</li>
+      <li>Após cada tarefa: <em>“De 1 a 7, sendo 1 muito difícil e 7 muito fácil, quão fácil ou difícil foi esta tarefa?”</em></li>
+      <li><strong>Teste do manual:</strong> se não concluiu alguma tarefa, abra o Manual do Usuário (<code>/manual/</code> ou <code>docs/index.html</code>) e peça para tentar de novo.</li>
+    </ul>
+  </section>
+
+  <!-- PÁGINA 5: ANEXO D -->
+  <section class="page">
+    <div class="doc-head">
+      <h1>Anexo D — Ficha de Observação</h1>
+      <span>Uma ficha por participante</span>
+    </div>
+
+    <table>
+      <tbody>
+        <tr>
+          <td style="width:50%;"><strong>Participante:</strong></td>
+          <td style="width:50%;"><strong>Nível (1, 2 ou 3):</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Data e horário:</strong></td>
+          <td><strong>Observador(a):</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Dispositivo (computador / celular):</strong></td>
+          <td><strong>Navegador:</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:8%;">Tarefa</th>
+          <th style="width:24%;">Concluiu?</th>
+          <th style="width:12%;">Tempo</th>
+          <th style="width:10%;">Nota 1–7</th>
+          <th>Onde travou / o que a pessoa disse</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="obs-row"><td><strong>T1</strong></td><td>☐ sim ☐ com ajuda ☐ não</td><td></td><td></td><td></td></tr>
+        <tr class="obs-row"><td><strong>T2</strong></td><td>☐ sim ☐ com ajuda ☐ não</td><td></td><td></td><td></td></tr>
+        <tr class="obs-row"><td><strong>T3</strong></td><td>☐ sim ☐ com ajuda ☐ não</td><td></td><td></td><td></td></tr>
+        <tr class="obs-row"><td><strong>T4</strong></td><td>☐ sim ☐ com ajuda ☐ não</td><td></td><td></td><td></td></tr>
+        <tr class="obs-row"><td><strong>T5</strong></td><td>☐ sim ☐ com ajuda ☐ não</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Teste do manual (se aplicado):</strong> Tarefa refeita: ________ &nbsp;&nbsp; Conseguiu? ☐ sim &nbsp; ☐ não</p>
+    <p><strong>Observação:</strong> ___________________________________________________________________________</p>
+
+    <h2>Conversa final</h2>
+    <table>
+      <thead>
+        <tr><th style="width:35%;">Pergunta</th><th>Resposta</th></tr>
+      </thead>
+      <tbody>
+        <tr class="small-row"><td>O que foi mais difícil?</td><td></td></tr>
+        <tr class="small-row"><td>O que foi mais fácil?</td><td></td></tr>
+        <tr class="small-row"><td>O que você mudaria no sistema?</td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PÁGINA 6: ANEXO E -->
+  <section class="page">
+    <div class="doc-head">
+      <h1>Anexo E — Consolidação dos Resultados</h1>
+      <span>Preenchido pela equipe após todas as sessões</span>
+    </div>
+
+    <h2>Resultado por tarefa e nível</h2>
+    <p>Em cada célula: <code>quantos concluíram / quantos tentaram · tempo médio · nota média (1 a 7)</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%;">Tarefa</th>
+          <th>Nível 1 · Iniciante</th>
+          <th>Nível 2 · Intermediário</th>
+          <th>Nível 3 · Avançado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="small-row"><td><strong>T1</strong> (Consultar evento)</td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td><strong>T2</strong> (Inscrever-se em evento)</td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td><strong>T3</strong> (Solicitar reserva)</td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td><strong>T4</strong> (Cancelar reserva)</td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td><strong>T5</strong> (Avaliar espaço)</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Problemas encontrados</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Problema</th>
+          <th style="width:16%;" class="center">Quantas pessoas</th>
+          <th style="width:16%;" class="center">Gravidade</th>
+          <th style="width:14%;" class="center">Issue nº</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="box">
+      <strong>No GitHub (<code>WallisonAndre/BE-Desk</code>):</strong> cada problema encontrado vira uma issue com a label <code>usabilidade</code> no quadro Kanban do projeto.
+    </div>
+  </section>
+</body>
+</html>
