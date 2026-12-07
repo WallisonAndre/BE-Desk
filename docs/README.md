@@ -10,6 +10,7 @@ Esta pasta reúne a documentação técnica, o manual do usuário, o roteiro de 
 | **Manual do Usuário (Markdown)** | Guia completo passo a passo para alunos, servidores e equipe administrativa | [manual-usuario.md](manual-usuario.md) |
 | **Manual Técnico** | Arquitetura, modelo de dados, rotas, regras de negócio, instalação limpa e deploy | [manual-tecnico.md](manual-tecnico.md) |
 | **Roteiro de Testes de Usabilidade** | Protocolo completo (Anexos A a E) adaptado para sessões com usuários dos 3 níveis | [roteiro-testes-usabilidade.md](roteiro-testes-usabilidade.md) |
+| **Kit de Impressão (Usabilidade)** | Anexos A a E formatados em A4 com cartões de tarefa recortáveis para imprimir/PDF | [kit-impressao-usabilidade.html](kit-impressao-usabilidade.html) |
 
 ## Artefatos complementares
 

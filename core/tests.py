@@ -75,3 +75,32 @@ class ManualUsuarioTests(TestCase):
         self.assertIn(reverse('manual_usuario'), resposta.content.decode('utf-8'))
 
 
+class PopularUsabilidadeCommandTests(TestCase):
+    def test_comando_cria_dados_ficticios_e_eh_idempotente(self):
+        from io import StringIO
+
+        from django.contrib.auth import get_user_model
+        from django.core.management import call_command
+
+        from avaliacoes.services import pode_avaliar
+        from bedesk.models import Agendamento, Sala
+        from eventos.models import Evento
+        from reservas.models import HorarioFixo
+
+        out = StringIO()
+        call_command('popular_usabilidade', stdout=out)
+        call_command('popular_usabilidade', stdout=out)
+
+        self.assertTrue(Sala.objects.filter(nome='Ginásio').exists())
+        self.assertTrue(Sala.objects.filter(nome='Sala de Jogos').exists())
+        self.assertEqual(Evento.objects.filter(nome='Torneio de Futsal').count(), 1)
+        self.assertEqual(HorarioFixo.objects.filter(sala__nome='Ginásio').count(), 1)
+
+        User = get_user_model()
+        p1 = User.objects.get(username='participante_p1')
+        reservas_p1 = Agendamento.objects.filter(usuario=p1, sala__nome='Sala de Jogos')
+        self.assertEqual(reservas_p1.count(), 1)
+        self.assertTrue(pode_avaliar(reservas_p1.first(), p1))
+
+
+
