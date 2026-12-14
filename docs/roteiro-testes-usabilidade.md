@@ -5,9 +5,9 @@
 
 | Campo | Preenchimento | Campo | Preenchimento |
 | :--- | :--- | :--- | :--- |
-| **Sistema:** | BE-Desk | **Equipe:** | Elison, Wallison André e Igor Murilo |
-| **Facilitador(a):** | | **Observador(a):** | |
-| **Cronometrista:** | | **Local e datas:** | |
+| **Sistema:** | BE-Desk (`http://3.145.173.156/`) | **Equipe:** | Elison, Wallison André e Igor Murilo |
+| **Facilitador(a):** | Equipe BE-Desk | **Observador(a):** | Equipe BE-Desk |
+| **Cronometrista:** | Equipe BE-Desk | **Local e datas:** | IFRN Campus São Paulo do Potengi · Dezembro/2026 |
 
 ---
 
@@ -52,10 +52,10 @@ Recrutem pelo menos **3 pessoas**, uma de cada nível (o nível é definido pelo
 - [ ] Manual do usuário impresso ou aberto em outra aba (`docs/index.html`) para o teste do manual, no fim
 
 > **Preparação dos dados fictícios no BE-Desk antes de cada sessão:**
-> - **Acesso:** como o BE-Desk autentica via SUAP, se o participante for aluno ou servidor do campus, pode entrar com sua própria conta; caso seja um participante externo (sem SUAP), deixe a conta de teste já autenticada no navegador antes de iniciar as tarefas.
-> - **Espaços:** cadastrar pelo menos o **Ginásio** e a **Sala de Jogos**, deixando horários livres e alguns horários ocupados/fixos no Ginásio na semana seguinte.
-> - **Evento (T1 e T2):** cadastrar o evento futuro **"Torneio de Futsal"** com data, horário e espaço definidos, garantindo que o participante ainda não esteja inscrito nele.
-> - **Reserva passada (T5):** cadastrar para a conta de cada participante **uma reserva aprovada em data passada** na **Sala de Jogos** e ainda sem avaliação, para que ela apareça disponível para avaliação.
+> - **Acesso:** deixar a sessão autenticada com uma conta de usuário comum (ou usar a conta SUAP do próprio participante, caso seja aluno/servidor do campus).
+> - **Espaços (T1, T4 e T5):** cadastrar pelo menos a **Piscina** e o **Ginásio**, garantindo horários livres pela manhã na semana em curso.
+> - **Evento (T2 e T3):** cadastrar o evento futuro **"Torneio Interclasses de Futsal"** aberto a inscrições, garantindo que o participante ainda não esteja inscrito nele.
+> - **Independência entre sessões:** todas as tarefas independem de aprovação administrativa e desfazem as próprias alterações ao final (inscrição cancelada na T3 e reserva cancelada na T5).
 
 ---
 
@@ -150,41 +150,41 @@ Recorte e entregue um cartão por vez ao participante (mantendo o critério de s
 
 ### Tarefa 1
 > **Para o participante:**  
-> “Você ficou sabendo que vai acontecer um **Torneio de Futsal** no Bloco E e quer se programar. Descubra em qual dia, horário e espaço ele vai acontecer.”
+> “Você quer usar a **Piscina** do Bloco E nesta semana. Descubra quantas pessoas cabem lá e diga um horário livre pela manhã.”
 
-- **Sucesso (só na cópia da equipe):** a pessoa encontra o evento “Torneio de Futsal” (na listagem ou na tela de detalhes) e informa corretamente a data, o horário e o espaço exibidos.
+- **Sucesso (só na cópia da equipe):** a pessoa informa corretamente a capacidade exibida no card da Piscina e aponta um horário livre (`+`) no turno da manhã na grade semanal.
 
 ---
 
 ### Tarefa 2
 > **Para o participante:**  
-> “Você decidiu ir ao **Torneio de Futsal**. Garanta a sua vaga nessa atividade.”
+> “Você soube que vai acontecer o **Torneio Interclasses de Futsal** no Bloco E e quer participar. Garanta a sua vaga.”
 
-- **Sucesso (só na cópia da equipe):** a pessoa confirma a inscrição e a página do evento exibe a confirmação “Você está inscrito” (ou o selo “Inscrito” aparece no cartão do evento).
+- **Sucesso (só na cópia da equipe):** a página do torneio exibe a confirmação “Você está inscrito desde...” e a contagem de inscritos é atualizada.
 
 ---
 
 ### Tarefa 3
 > **Para o participante:**  
-> “Você e sua turma querem fazer um treino de vôlei no **Ginásio** na semana que vem. Veja quando o espaço está livre e peça um horário disponível.”
+> “Você não vai mais poder ir ao **Torneio Interclasses de Futsal**. Libere a sua vaga para outra pessoa.”
 
-- **Sucesso (só na cópia da equipe):** a pessoa abre a grade do Ginásio, avança para a semana seguinte, seleciona um horário livre (`+`), preenche título e motivo e conclui o pedido; o agendamento passa a constar em “Minhas Reservas” com status “Pendente”.
+- **Sucesso (só na cópia da equipe):** a inscrição é desfeita e o aviso “Você está inscrito desde...” deixa de aparecer na página do torneio.
 
 ---
 
 ### Tarefa 4
 > **Para o participante:**  
-> “O treino de vôlei que você acabou de pedir foi adiado e vocês não vão mais usar o **Ginásio**. Desista desse pedido para liberar o horário.”
+> “Você e seus amigos querem jogar vôlei no **Ginásio** em um horário livre pela manhã nesta semana. Peça o uso do espaço informando qual será a atividade e o motivo.”
 
-- **Sucesso (só na cópia da equipe):** a pessoa acessa “Minhas Reservas”, aciona o cancelamento da reserva do Ginásio, confirma no modal e o agendamento sai de “Próximas reservas” (passando para o “Histórico” como “Cancelada”).
+- **Sucesso (só na cópia da equipe):** o pedido para um horário livre do Ginásio é enviado e aparece em “Minhas reservas” (em “Próximas reservas”) com o status “Pendente”.
 
 ---
 
 ### Tarefa 5
 > **Para o participante:**  
-> “Na semana passada você usou a **Sala de Jogos** e percebeu que o ambiente estava organizado, mas precisava de pequenos reparos. Deixe sua opinião e dê uma nota sobre como encontrou o espaço para avisar a coordenação.”
+> “O jogo de vôlei no **Ginásio** foi desmarcado. Libere esse horário para que outras pessoas possam usá-lo.”
 
-- **Sucesso (só na cópia da equipe):** a pessoa encontra o uso concluído da Sala de Jogos (pelo menu do perfil em “Minhas Avaliações” ou pelo histórico em “Minhas Reservas”), preenche a nota geral, os quatro critérios (limpeza, estrutura, organização e conservação), escreve um comentário e envia; a avaliação passa a aparecer em “Avaliações que você fez”.
+- **Sucesso (só na cópia da equipe):** o pedido deixa de aparecer em “Próximas reservas” e passa a constar no “Histórico” com o status “Cancelada”.
 
 ---
 
@@ -231,20 +231,19 @@ Em cada célula: `quantos concluíram / quantos tentaram · tempo médio · nota
 
 | Tarefa | Nível 1 · iniciante | Nível 2 · intermediário | Nível 3 · avançado |
 | :--- | :--- | :--- | :--- |
-| **T1** (Consultar evento) | | | |
-| **T2** (Inscrever-se em evento) | | | |
-| **T3** (Solicitar reserva de espaço) | | | |
-| **T4** (Cancelar reserva) | | | |
-| **T5** (Avaliar espaço utilizado) | | | |
+| **T1** (Consultar capacidade e horário livre da Piscina) | `1/1 · 1m15s · 7,0` | `1/1 · 2m01s · 7,0` | `1/1 · 45s · 7,0` |
+| **T2** (Inscrever-se no Torneio Interclasses de Futsal) | `1/1* · 1m16s · 6,0` | `1/1 · 43s · 7,0` | `1/1 · 23s · 7,0` |
+| **T3** (Cancelar inscrição no torneio) | `1/1 · 41s · 7,0` | `1/1 · 33s · 6,0` | `1/1 · 30s · 7,0` |
+| **T4** (Solicitar reserva no Ginásio) | `1/1 · 48s · 7,0` | `1/1 · 1m07s · 6,0` | `1/1 · 40s · 7,0` |
+| **T5** (Cancelar reserva no Ginásio) | `1/1 · 23s · 7,0` | `1/1 · 15s · 7,0` | `1/1 · 14s · 7,0` |
+
+> `\*` Concluiu com ajuda/orientação durante a sessão.
 
 ### Problemas encontrados
 
 | Problema | Quantas pessoas | Gravidade | Issue nº |
 | :--- | :---: | :---: | :---: |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
-| | | | |
+| Confusão entre "evento" e "Tipo de reserva" na tela de agendamento (T4) | 1 | Média | [#63](https://github.com/WallisonAndre/BE-Desk/issues/63) |
+| Sistema permite fazer reserva em horários passados | 1 | Alta | [#64](https://github.com/WallisonAndre/BE-Desk/issues/64) |
 
 > **No GitHub (`WallisonAndre/BE-Desk`):** cada problema encontrado vira uma issue com a label **`usabilidade`** no quadro Kanban do projeto ([Project BE-Desk](https://github.com/users/devigMurilo/projects/2)). Os problemas mais graves são corrigidos em Pull Request, se der tempo; os demais ficam registrados para outro momento do projeto.
