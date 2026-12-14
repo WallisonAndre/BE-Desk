@@ -265,31 +265,31 @@
       <div class="task-card">
         <span class="cut-tag">✂ recortar</span>
         <div class="task-title">Tarefa 1</div>
-        <p class="task-prompt">“Você ficou sabendo que vai acontecer um <strong>Torneio de Futsal</strong> no Bloco E e quer se programar. Descubra em qual dia, horário e espaço ele vai acontecer.”</p>
+        <p class="task-prompt">“Você quer usar a <strong>Piscina</strong> do Bloco E nesta semana. Descubra quantas pessoas cabem lá e diga um horário livre pela manhã.”</p>
       </div>
 
       <div class="task-card">
         <span class="cut-tag">✂ recortar</span>
         <div class="task-title">Tarefa 2</div>
-        <p class="task-prompt">“Você decidiu ir ao <strong>Torneio de Futsal</strong>. Garanta a sua vaga nessa atividade.”</p>
+        <p class="task-prompt">“Você soube que vai acontecer o <strong>Torneio Interclasses de Futsal</strong> no Bloco E e quer participar. Garanta a sua vaga.”</p>
       </div>
 
       <div class="task-card">
         <span class="cut-tag">✂ recortar</span>
         <div class="task-title">Tarefa 3</div>
-        <p class="task-prompt">“Você e sua turma querem fazer um treino de vôlei no <strong>Ginásio</strong> na semana que vem. Veja quando o espaço está livre e peça um horário disponível.”</p>
+        <p class="task-prompt">“Você não vai mais poder ir ao <strong>Torneio Interclasses de Futsal</strong>. Libere a sua vaga para outra pessoa.”</p>
       </div>
 
       <div class="task-card">
         <span class="cut-tag">✂ recortar</span>
         <div class="task-title">Tarefa 4</div>
-        <p class="task-prompt">“O treino de vôlei que você acabou de pedir foi adiado e vocês não vão mais usar o <strong>Ginásio</strong>. Desista desse pedido para liberar o horário.”</p>
+        <p class="task-prompt">“Você e seus amigos querem jogar vôlei no <strong>Ginásio</strong> em um horário livre pela manhã nesta semana. Peça o uso do espaço informando qual será a atividade e o motivo.”</p>
       </div>
 
       <div class="task-card">
         <span class="cut-tag">✂ recortar</span>
         <div class="task-title">Tarefa 5</div>
-        <p class="task-prompt">“Na semana passada você usou a <strong>Sala de Jogos</strong> e percebeu que o ambiente estava organizado, mas precisava de pequenos reparos. Deixe sua opinião e dê uma nota sobre como encontrou o espaço para avisar a coordenação.”</p>
+        <p class="task-prompt">“O jogo de vôlei no <strong>Ginásio</strong> foi desmarcado. Libere esse horário para que outras pessoas possam usá-lo.”</p>
       </div>
     </div>
   </section>
@@ -311,23 +311,23 @@
       <tbody>
         <tr>
           <td><strong>T1</strong></td>
-          <td>A pessoa encontra o evento “Torneio de Futsal” (na listagem ou na tela de detalhes) e informa corretamente a data, o horário e o espaço exibidos.</td>
+          <td>A pessoa informa corretamente a capacidade exibida no card da Piscina e aponta um horário livre (+) no turno da manhã na grade semanal.</td>
         </tr>
         <tr>
           <td><strong>T2</strong></td>
-          <td>A pessoa confirma a inscrição e a página do evento exibe “Você está inscrito” (ou o selo “Inscrito” aparece no cartão do evento).</td>
+          <td>A página do torneio exibe a confirmação “Você está inscrito desde...” e a contagem de inscritos é atualizada.</td>
         </tr>
         <tr>
           <td><strong>T3</strong></td>
-          <td>A pessoa abre a grade do Ginásio, avança para a semana seguinte, seleciona um horário livre (+), preenche título e motivo e envia; o pedido aparece em “Minhas Reservas” como “Pendente”.</td>
+          <td>A inscrição é desfeita e o aviso “Você está inscrito desde...” deixa de aparecer na página do torneio.</td>
         </tr>
         <tr>
           <td><strong>T4</strong></td>
-          <td>A pessoa acessa “Minhas Reservas”, aciona o cancelamento da reserva do Ginásio, confirma no modal e o agendamento sai de “Próximas reservas” (indo para o “Histórico” como “Cancelada”).</td>
+          <td>O pedido para um horário livre do Ginásio é enviado e aparece em “Minhas reservas” (em “Próximas reservas”) com o status “Pendente”.</td>
         </tr>
         <tr>
           <td><strong>T5</strong></td>
-          <td>A pessoa encontra o uso concluído da Sala de Jogos (via perfil → “Minhas Avaliações” ou histórico de “Minhas Reservas”), preenche nota geral + 4 critérios + comentário e envia; o registro aparece em “Avaliações que você fez”.</td>
+          <td>O pedido deixa de aparecer em “Próximas reservas” e passa a constar no “Histórico” com o status “Cancelada”.</td>
         </tr>
       </tbody>
     </table>
@@ -421,13 +421,14 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="small-row"><td><strong>T1</strong> (Consultar evento)</td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td><strong>T2</strong> (Inscrever-se em evento)</td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td><strong>T3</strong> (Solicitar reserva)</td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td><strong>T4</strong> (Cancelar reserva)</td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td><strong>T5</strong> (Avaliar espaço)</td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td><strong>T1</strong> (Piscina: capacidade e horário)</td><td>1/1 · 1m15s · 7,0</td><td>1/1 · 2m01s · 7,0</td><td>1/1 · 45s · 7,0</td></tr>
+        <tr class="small-row"><td><strong>T2</strong> (Inscrever-se no torneio)</td><td>1/1* · 1m16s · 6,0</td><td>1/1 · 43s · 7,0</td><td>1/1 · 23s · 7,0</td></tr>
+        <tr class="small-row"><td><strong>T3</strong> (Cancelar inscrição)</td><td>1/1 · 41s · 7,0</td><td>1/1 · 33s · 6,0</td><td>1/1 · 30s · 7,0</td></tr>
+        <tr class="small-row"><td><strong>T4</strong> (Solicitar reserva no Ginásio)</td><td>1/1 · 48s · 7,0</td><td>1/1 · 1m07s · 6,0</td><td>1/1 · 40s · 7,0</td></tr>
+        <tr class="small-row"><td><strong>T5</strong> (Cancelar reserva no Ginásio)</td><td>1/1 · 23s · 7,0</td><td>1/1 · 15s · 7,0</td><td>1/1 · 14s · 7,0</td></tr>
       </tbody>
     </table>
+    <p style="font-size:11.5px; color:var(--muted);">* Concluiu com ajuda/orientação durante a sessão.</p>
 
     <h2>Problemas encontrados</h2>
     <table>
@@ -440,11 +441,8 @@
         </tr>
       </thead>
       <tbody>
-        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
-        <tr class="small-row"><td></td><td></td><td></td><td></td></tr>
+        <tr class="small-row"><td>Confusão entre "evento" e "Tipo de reserva" na tela de agendamento (T4)</td><td class="center">1</td><td class="center">Média</td><td class="center">#63</td></tr>
+        <tr class="small-row"><td>Sistema permite fazer reserva em horários passados</td><td class="center">1</td><td class="center">Alta</td><td class="center">#64</td></tr>
       </tbody>
     </table>
 

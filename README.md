@@ -9,6 +9,13 @@
   Sistema online de reserva de espaços e organização de eventos do Bloco E do IFRN.
 </p>
 
+<p align="center">
+  <a href="http://3.145.173.156/"><strong>🌐 Sistema Publicado</strong></a> ·
+  <a href="https://wallisonandre.github.io/BE-Desk/"><strong>📘 Manual do Usuário (GitHub Pages)</strong></a> ·
+  <a href="http://3.145.173.156/manual/"><strong>📄 Manual no Servidor</strong></a> ·
+  <a href="https://github.com/users/devigMurilo/projects/2"><strong>📋 Quadro Kanban</strong></a>
+</p>
+
 ---
 
 ## 📖 Sobre o Projeto
@@ -116,8 +123,14 @@ O sistema sobe sem o `.env` — apenas o login pelo SUAP fica indisponível.
 ### 🗄️ 6. Configure o banco de dados
 
 ```bash
-python manage.py makemigrations
 python manage.py migrate
+```
+
+Opcionalmente, valide a integridade do ambiente e execute a suíte de testes automatizados:
+
+```bash
+python manage.py check
+python manage.py test
 ```
 
 ### ▶️ 7. Inicie o servidor
@@ -136,14 +149,16 @@ http://127.0.0.1:8000/
 
 ---
 
-## 📚 Documentação
+## 📚 Documentação e Entregas
 
-A pasta [`docs/`](docs/README.md) concentra a documentação completa do projeto:
+A pasta [`docs/`](docs/README.md) concentra a documentação técnica, o manual do usuário, os resultados dos testes de usabilidade e as evidências dos testes de aceitação:
 
+- **[Sistema Publicado (Produção)](http://3.145.173.156/):** instância em funcionamento do BE-Desk (também com o manual integrado em [`/manual/`](http://3.145.173.156/manual/)).
 - **[Manual Técnico](docs/manual-tecnico.md):** arquitetura de apps, modelo de dados, papéis/permissões, regras de negócio, mapa de rotas, variáveis de ambiente, instalação limpa e deploy com Docker Compose.
-- **[Manual do Usuário (HTML / GitHub Pages)](docs/index.html):** versão interativa pronta para publicação via GitHub Pages (`/docs`) e impressão em PDF.
+- **[Manual do Usuário (GitHub Pages)](https://wallisonandre.github.io/BE-Desk/):** versão interativa publicada via GitHub Pages (código-fonte em [`docs/index.html`](docs/index.html)), pronta para leitura online e impressão em PDF.
 - **[Manual do Usuário (Markdown)](docs/manual-usuario.md):** guia passo a passo para alunos, servidores e equipe da coordenação.
-- **[Roteiro de Testes de Usabilidade](docs/roteiro-testes-usabilidade.md):** protocolo completo (Anexos A a E) adaptado para sessões com participantes dos 3 níveis.
+- **[Testes de Usabilidade (Roteiro e Resultados — Anexos A a E)](docs/roteiro-testes-usabilidade.md):** protocolo aplicado com participantes dos 3 níveis (iniciante, intermediário e avançado), resultados consolidados por tarefa/nível e problemas registrados nas issues [#63](https://github.com/WallisonAndre/BE-Desk/issues/63) e [#64](https://github.com/WallisonAndre/BE-Desk/issues/64) (`label: usabilidade`).
+- **[Testes de Aceitação (Issues #55 a #58)](docs/evidencias-aceitacao/):** 4 casos de teste executados em produção cobrindo cenários de sucesso e erro ([#55](https://github.com/WallisonAndre/BE-Desk/issues/55), [#56](https://github.com/WallisonAndre/BE-Desk/issues/56), [#57](https://github.com/WallisonAndre/BE-Desk/issues/57) e [#58](https://github.com/WallisonAndre/BE-Desk/issues/58)), com prints de evidência.
 
 
 
@@ -171,7 +186,7 @@ BE-Desk/
 ├── templates/           # templates HTML, uma pasta por app
 ├── static/              # css, js e imagens
 ├── media/               # arquivos enviados pelos usuários
-├── docs/                # diagramas e protótipos
+├── docs/                # manuais, roteiro/resultados de usabilidade, evidências, diagramas e protótipos
 │
 ├── nginx/               # configuração do servidor
 ├── Dockerfile           # imagem da aplicação
