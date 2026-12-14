@@ -6,8 +6,8 @@
 | Campo | Preenchimento | Campo | Preenchimento |
 | :--- | :--- | :--- | :--- |
 | **Sistema:** | BE-Desk (`http://3.145.173.156/`) | **Equipe:** | Elison, Wallison André e Igor Murilo |
-| **Facilitador(a):** | Equipe BE-Desk | **Observador(a):** | Equipe BE-Desk |
-| **Cronometrista:** | Equipe BE-Desk | **Local e datas:** | IFRN Campus São Paulo do Potengi · Dezembro/2026 |
+| **Facilitador(a):** | Wallison André e Igor Murilo | **Observador(a):** | Wallison André e Igor Murilo |
+| **Cronometrista:** | Wallison André e Igor Murilo | **Local e datas:** | IFRN Campus São Paulo do Potengi · 11/12/2026 |
 
 ---
 
@@ -45,11 +45,11 @@ Recrutem pelo menos **3 pessoas**, uma de cada nível (o nível é definido pelo
 
 ## 4. Checklist antes da sessão
 
-- [ ] Sistema **BE-Desk** funcionando, com dados fictícios e uma conta de teste para cada participante
-- [ ] Navegador aberto na página inicial, sem senhas salvas da equipe
-- [ ] Anexos A, B, C e D impressos (um conjunto por participante)
-- [ ] Cronômetro e caneta
-- [ ] Manual do usuário impresso ou aberto em outra aba (`docs/index.html`) para o teste do manual, no fim
+- [x] Sistema **BE-Desk** funcionando, com dados fictícios e conta de teste configurada
+- [x] Navegador aberto na página inicial, sem senhas salvas da equipe
+- [x] Anexos A, B, C e D impressos (um conjunto por participante)
+- [x] Cronômetro e caneta
+- [x] Manual do usuário impresso ou aberto em outra aba (`https://wallisonandre.github.io/BE-Desk/` ou `/manual/`)
 
 > **Preparação dos dados fictícios no BE-Desk antes de cada sessão:**
 > - **Acesso:** deixar a sessão autenticada com uma conta de usuário comum (ou usar a conta SUAP do próprio participante, caso seja aluno/servidor do campus).
@@ -90,7 +90,7 @@ O importante é passar as mesmas instruções para todos.
 > **Regra de ouro:** não ajude. Não aponte para a tela, não diga “está quase”, não faça cara de aflição. Cada vez que você ajuda, perde a chance de descobrir um problema.
 
 ### Teste do manual (opcional)
-Se o participante não concluiu alguma tarefa, entregue o **manual do usuário do BE-Desk** (`docs/index.html` ou `docs/manual-usuario.md`) e peça que tente de novo usando o manual. Anote na ficha (Anexo D) se ele conseguiu: isso mostra se o manual está claro.
+Se o participante não concluiu alguma tarefa, entregue o **manual do usuário do BE-Desk** (`docs/index.html` ou `/manual/`) e peça que tente de novo usando o manual. Anote na ficha (Anexo D) se ele conseguiu: isso mostra se o manual está claro.
 
 ---
 
@@ -124,29 +124,23 @@ Data: ____/____/________
 
 ---
 
-## Anexo B — Questionário de perfil
+## Anexo B — Questionário de perfil (Participantes P1, P2 e P3)
 
-**Código do participante (P1, P2…):** _________________________  
-**Idade:** ____________________________________________________
+> Identidades preservadas pelos códigos **P1**, **P2** e **P3** conforme o Termo de Consentimento (Anexo A).
 
-| Pergunta | Nunca / quase nunca | Às vezes | Todo dia |
-| :--- | :---: | :---: | :---: |
-| Com que frequência você usa computador ou notebook? | ☐ | ☐ | ☐ |
-| Com que frequência você faz cadastros ou preenche formulários em sites? | ☐ | ☐ | ☐ |
-| Com que frequência você usa sistemas como SUAP, bancos ou lojas on-line? | ☐ | ☐ | ☐ |
+| Código | Idade | Uso de computador | Cadastros / formulários | Sistemas (SUAP, bancos, lojas) | Estudou / trabalhou com TI? | Pontos | Nível classificado |
+| :---: | :---: | :--- | :--- | :--- | :---: | :---: | :--- |
+| **P1** | 37 anos | Todo dia | Todo dia | Todo dia | Sim | **7** | **Nível 3 · Avançado** |
+| **P2** | 39 anos | Todo dia | Às vezes | Todo dia | Sim | **5** | **Nível 2 · Intermediário** |
+| **P3** | 24 anos | Às vezes | Nunca / quase nunca | Às vezes | Não | **2** | **Nível 1 · Iniciante** |
 
-Você já estudou ou trabalhou com tecnologia? &nbsp;&nbsp;&nbsp;&nbsp; ☐ Sim &nbsp;&nbsp;&nbsp;&nbsp; ☐ Não
-
-> **Para a equipe classificar o nível:** some **0 ponto** para “nunca”, **1** para “às vezes” e **2** para “todo dia”, e mais **1 ponto** se já estudou ou trabalhou com tecnologia.  
-> **0 a 2 pontos** = nível 1 (iniciante) · **3 a 5 pontos** = nível 2 (intermediário) · **6 ou 7 pontos** = nível 3 (avançado)
-
-**Pontos:** ______ &nbsp;&nbsp;&nbsp;&nbsp; **Nível do participante:** &nbsp;&nbsp;&nbsp;&nbsp; ☐ 1 &nbsp;&nbsp;&nbsp;&nbsp; ☐ 2 &nbsp;&nbsp;&nbsp;&nbsp; ☐ 3
+> **Critério de classificação:** 0 ponto para “nunca”, 1 para “às vezes”, 2 para “todo dia” e +1 ponto se já estudou ou trabalhou com tecnologia (`0–2` = nível 1 · `3–5` = nível 2 · `6–7` = nível 3).
 
 ---
 
 ## Anexo C — Cartões de tarefa (BE-Desk)
 
-Recorte e entregue um cartão por vez ao participante (mantendo o critério de sucesso **apenas** na cópia da equipe). As tarefas estão ordenadas da mais simples para a mais complexa e cobrem os requisitos principais do BE-Desk.
+Cartões aplicados nas sessões (entregues um por vez ao participante, mantendo o critério de sucesso **apenas** na cópia da equipe).
 
 ### Tarefa 1
 > **Para o participante:**  
@@ -188,48 +182,89 @@ Recorte e entregue um cartão por vez ao participante (mantendo o critério de s
 
 ---
 
-## Anexo D — Ficha de observação
+## Anexo D — Fichas de observação (P1, P2 e P3)
 
-Uma ficha por participante, preenchida pelo observador.
+### Participante P1 — Nível 3 (Avançado)
 
 | Campo | Preenchimento | Campo | Preenchimento |
 | :--- | :--- | :--- | :--- |
-| **Participante:** | | **Nível (1, 2 ou 3):** | |
-| **Data e horário:** | | **Observador(a):** | |
-| **Dispositivo (computador / celular):** | | **Navegador:** | |
+| **Participante:** | P1 *(nome preservado — Anexo A)* | **Nível:** | 3 (Avançado) |
+| **Data e horário:** | 11/12/2026 | **Observador(a):** | Wallison e Igor |
+| **Dispositivo:** | Computador | **Navegador:** | Firefox |
 
 | Tarefa | Concluiu? | Tempo | Nota (1 a 7) | Onde travou / o que a pessoa disse |
-| :--- | :--- | :--- | :---: | :--- |
-| **T1** | ☐ sim &nbsp; ☐ com ajuda &nbsp; ☐ não | | | |
-| **T2** | ☐ sim &nbsp; ☐ com ajuda &nbsp; ☐ não | | | |
-| **T3** | ☐ sim &nbsp; ☐ com ajuda &nbsp; ☐ não | | | |
-| **T4** | ☐ sim &nbsp; ☐ com ajuda &nbsp; ☐ não | | | |
-| **T5** | ☐ sim &nbsp; ☐ com ajuda &nbsp; ☐ não | | | |
+| :--- | :--- | :---: | :---: | :--- |
+| **T1** | ☑ sim | 45s | 7 | — |
+| **T2** | ☑ sim | 23s | 7 | — |
+| **T3** | ☑ sim | 30s | 7 | — |
+| **T4** | ☑ sim | 40s | 7 | — |
+| **T5** | ☑ sim | 14s | 7 | — |
 
-### Teste do manual (se aplicado)
+- **Teste do manual:** não aplicado (todas as tarefas concluídas).
+- **Conversa final:**
+  - *O que foi mais difícil?* Nada foi difícil, porém cadastrar uma reserva.
+  - *O que foi mais fácil?* Tarefa 1.
+  - *O que você mudaria no sistema?* Impedir de fazer reserva no passado.
 
-**Tarefa refeita com o manual:** ______ &nbsp;&nbsp;&nbsp;&nbsp; **Conseguiu?** ☐ sim &nbsp;&nbsp; ☐ não  
-**Observação:** ________________________________________________________________________
+---
 
-### Conversa final
+### Participante P2 — Nível 2 (Intermediário)
 
-| Pergunta | Resposta |
-| :--- | :--- |
-| O que foi mais difícil? | |
-| O que foi mais fácil? | |
-| O que você mudaria no sistema? | |
+| Campo | Preenchimento | Campo | Preenchimento |
+| :--- | :--- | :--- | :--- |
+| **Participante:** | P2 *(nome preservado — Anexo A)* | **Nível:** | 2 (Intermediário) |
+| **Data e horário:** | 11/12/2026 · 14:10 | **Observador(a):** | Igor |
+| **Dispositivo:** | Computador | **Navegador:** | Chrome |
+
+| Tarefa | Concluiu? | Tempo | Nota (1 a 7) | Onde travou / o que a pessoa disse |
+| :--- | :--- | :---: | :---: | :--- |
+| **T1** | ☑ sim | 2m01s | 7 | — |
+| **T2** | ☑ sim | 43s | 7 | — |
+| **T3** | ☑ sim | 33s | 6 | — |
+| **T4** | ☑ sim | 1m07s | 6 | — |
+| **T5** | ☑ sim | 15s | 7 | — |
+
+- **Teste do manual:** não aplicado (todas as tarefas concluídas).
+- **Conversa final:**
+  - *O que foi mais difícil?* Tarefa 4.
+  - *O que foi mais fácil?* Tarefa 3.
+  - *O que você mudaria no sistema?* Na hora de selecionar o tipo de reserva, entre "evento" e "tipo de reserva".
+
+---
+
+### Participante P3 — Nível 1 (Iniciante)
+
+| Campo | Preenchimento | Campo | Preenchimento |
+| :--- | :--- | :--- | :--- |
+| **Participante:** | P3 *(nome preservado — Anexo A)* | **Nível:** | 1 (Iniciante) |
+| **Data e horário:** | 11/12/2026 · 14:35 | **Observador(a):** | Wallison |
+| **Dispositivo:** | Computador | **Navegador:** | Chrome |
+
+| Tarefa | Concluiu? | Tempo | Nota (1 a 7) | Onde travou / o que a pessoa disse |
+| :--- | :--- | :---: | :---: | :--- |
+| **T1** | ☑ sim | 1m15s | 7 | — |
+| **T2** | ☑ com ajuda | 1m16s | 6 | Concluiu com ajuda/orientação. |
+| **T3** | ☑ sim | 41s | 7 | — |
+| **T4** | ☑ sim | 48s | 7 | — |
+| **T5** | ☑ sim | 23s | 7 | — |
+
+- **Teste do manual:** não aplicado (todas as tarefas concluídas).
+- **Conversa final:**
+  - *O que foi mais difícil?* Tarefa 2.
+  - *O que foi mais fácil?* Tarefa 1.
+  - *O que você mudaria no sistema?* Nada.
 
 ---
 
 ## Anexo E — Consolidação dos resultados
 
-Preenchido pela equipe depois de todas as sessões.
+Preenchido pela equipe depois de todas as sessões (realizadas em **11/12/2026**).
 
 ### Resultado por tarefa e nível
 
 Em cada célula: `quantos concluíram / quantos tentaram · tempo médio · nota média (1 a 7)`.
 
-| Tarefa | Nível 1 · iniciante | Nível 2 · intermediário | Nível 3 · avançado |
+| Tarefa | Nível 1 · iniciante (P3) | Nível 2 · intermediário (P2) | Nível 3 · avançado (P1) |
 | :--- | :--- | :--- | :--- |
 | **T1** (Consultar capacidade e horário livre da Piscina) | `1/1 · 1m15s · 7,0` | `1/1 · 2m01s · 7,0` | `1/1 · 45s · 7,0` |
 | **T2** (Inscrever-se no Torneio Interclasses de Futsal) | `1/1* · 1m16s · 6,0` | `1/1 · 43s · 7,0` | `1/1 · 23s · 7,0` |
@@ -237,7 +272,7 @@ Em cada célula: `quantos concluíram / quantos tentaram · tempo médio · nota
 | **T4** (Solicitar reserva no Ginásio) | `1/1 · 48s · 7,0` | `1/1 · 1m07s · 6,0` | `1/1 · 40s · 7,0` |
 | **T5** (Cancelar reserva no Ginásio) | `1/1 · 23s · 7,0` | `1/1 · 15s · 7,0` | `1/1 · 14s · 7,0` |
 
-> `\*` Concluiu com ajuda/orientação durante a sessão.
+> `\*` Concluiu com ajuda/orientação durante a sessão (P3). Síntese geral: **100% de conclusão (15/15 tarefas)**, tempo médio de **46,3s** por tarefa e nota média de facilidade de **6,8 / 7,0**.
 
 ### Problemas encontrados
 
@@ -246,4 +281,4 @@ Em cada célula: `quantos concluíram / quantos tentaram · tempo médio · nota
 | Confusão entre "evento" e "Tipo de reserva" na tela de agendamento (T4) | 1 | Média | [#63](https://github.com/WallisonAndre/BE-Desk/issues/63) |
 | Sistema permite fazer reserva em horários passados | 1 | Alta | [#64](https://github.com/WallisonAndre/BE-Desk/issues/64) |
 
-> **No GitHub (`WallisonAndre/BE-Desk`):** cada problema encontrado vira uma issue com a label **`usabilidade`** no quadro Kanban do projeto ([Project BE-Desk](https://github.com/users/devigMurilo/projects/2)). Os problemas mais graves são corrigidos em Pull Request, se der tempo; os demais ficam registrados para outro momento do projeto.
+> **No GitHub (`WallisonAndre/BE-Desk`):** cada problema encontrado virou uma issue com a label **`usabilidade`** no quadro Kanban do projeto ([Project BE-Desk](https://github.com/users/devigMurilo/projects/2)). Os arquivos completos da avaliação estão disponíveis também em [`docs/roteiro-testes-usabilidade.docx`](roteiro-testes-usabilidade.docx).
